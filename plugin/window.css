@@ -4,7 +4,7 @@
 .hosted .presetbar { gap: 12px; }
 #placement { color: var(--muted); font: 11px var(--mono); white-space: nowrap; }
 .hosted .pedal { padding: 18px 20px 15px; }
-.hosted #display { height: 174px; }
+.hosted #display { height: 166px; }
 .hosted .algos { margin-top: 10px; }
 .hosted .algo-btn { padding-block: 8px; }
 .hosted .algo-desc { margin-top: 8px; }
@@ -17,8 +17,11 @@
 .hosted .chain { margin: 8px 0; padding: 7px; }
 .hosted .chain-block { min-width: 57px; padding: 6px 5px; }
 .hosted .chain-arrow { flex-basis: 12px; }
-.hosted .advanced summary {
-  padding: 8px 12px;
+.hosted .rack-rows { display: grid; gap: 3px; }
+.hosted .rack-row summary {
+  padding: 3px 12px;
+  font-size: 12px;
+  line-height: 16px;
   cursor: pointer;
   border: 1px solid var(--line);
   border-radius: 9px;
@@ -26,16 +29,19 @@
   color: var(--text);
   font-weight: 600;
 }
-.hosted .advanced summary::marker { color: var(--accent); }
-.hosted .advanced .sections { margin-top: 10px; }
+.hosted .rack-row summary::marker { color: var(--accent); }
+.hosted .rack-row .sections { margin: 7px 0 3px; }
 .hosted .rack-mode { margin: 6px 0 0; color: var(--muted); text-align: center; font: 11px var(--mono); }
 .hosted .knob.big svg { width: 92px; height: 92px; }
 
-@media (max-height: 639px) and (min-width: 805px) {
-  #app.hosted { padding-block: 10px; }
-  .hosted .topbar { margin-bottom: 8px; }
-  .hosted #display { height: 148px; }
-  .hosted .performance { margin-top: 6px; }
+@media (max-height: 665px) and (min-width: 805px) {
+  #app.hosted { padding-block: 8px; }
+  .hosted .topbar { margin-bottom: 7px; }
+  .hosted .pedal { padding-block: 14px 12px; }
+  .hosted #display { height: 132px; }
+  .hosted .performance { margin-top: 5px; }
+  .hosted .knob.big svg { width: 88px; height: 88px; }
+  .hosted .chain { margin-block: 6px; padding-block: 5px; }
 }
 
 @media (min-width: 805px) {

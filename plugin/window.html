@@ -42,61 +42,73 @@
         </div>
       </div>
       <div class="chain" id="chain" aria-label="Signalkette"></div>
-      <details id="advanced" class="advanced">
-        <summary>Erweitert</summary>
-        <div class="sections">
-          <section class="card" data-block="reverb">
-            <h3>Tank</h3>
-            <div class="knob-row" data-knobs="diffusion,loDecay,hiDecay,early"></div>
-          </section>
-          <section class="card" data-block="mod">
-            <h3>Modulation</h3>
-            <div class="knob-row" data-knobs="modRate,modDepth"></div>
-          </section>
-          <section class="card" data-block="pitch">
-            <h3>Pitch / Shimmer <button class="led-toggle" data-switch="pitchOn" aria-label="Pitch an/aus"></button></h3>
-            <div class="knob-row" data-knobs="pitchInterval,pitchAmount"></div>
-            <div class="seg" data-switch-seg="pitchMode">
-              <button data-value="0">Feedback</button><button data-value="1">Input</button>
-            </div>
-          </section>
-          <section class="card" data-block="swell">
-            <h3>Swell <button class="led-toggle" data-switch="swellOn" aria-label="Swell an/aus"></button></h3>
-            <div class="knob-row" data-knobs="swell"></div>
-            <div class="seg" data-switch-seg="swellDry">
-              <button data-value="0">Nur Hall</button><button data-value="1">Alles</button>
-            </div>
-          </section>
-          <section class="card" data-block="drive">
-            <h3>Drive <button class="led-toggle" data-switch="driveOn" aria-label="Drive an/aus"></button></h3>
-            <div class="knob-row" data-knobs="drive"></div>
-          </section>
-          <section class="card" data-block="duck">
-            <h3>Ducking <button class="led-toggle" data-switch="duckOn" aria-label="Ducking an/aus"></button></h3>
-            <div class="knob-row" data-knobs="duck"></div>
-          </section>
-          <section class="card" data-block="eq">
-            <h3>EQ <button class="led-toggle" data-switch="eqOn" aria-label="EQ an/aus"></button></h3>
-            <div class="knob-row" data-knobs="lowCut,highCut"></div>
-          </section>
-          <section class="card" data-block="out">
-            <h3>I/O</h3>
-            <div class="knob-row" data-knobs="width,output"></div>
-            <p class="rack-mode" id="mixMode"></p>
-          </section>
-          <section class="card morph" data-block="morph">
-            <h3>Expression / Morph
-              <span class="morph-btns">
-                <button class="btn tiny" id="snapA" title="Aktuellen Sound als A (Ferse) speichern">A ←</button>
-                <button class="btn tiny" id="snapB" title="Aktuellen Sound als B (Spitze) speichern">→ B</button>
-              </span>
-            </h3>
-            <input type="range" id="morph" min="0" max="1000" value="0" aria-label="Morph zwischen Snapshot A und B" disabled />
-            <div class="morph-labels"><span id="morphA">A: –</span><span id="morphB">B: –</span></div>
-            <p class="morph-hint">Zwei Sounds speichern, dann stufenlos überblenden – wie ein Expression-Pedal.</p>
-          </section>
-        </div>
-      </details>
+      <div class="rack-rows">
+        <details class="rack-row">
+          <summary>Tank, Modulation &amp; Pitch</summary>
+          <div class="sections">
+            <section class="card" data-block="reverb">
+              <h3>Tank</h3>
+              <div class="knob-row" data-knobs="diffusion,loDecay,hiDecay,early"></div>
+            </section>
+            <section class="card" data-block="mod">
+              <h3>Modulation</h3>
+              <div class="knob-row" data-knobs="modRate,modDepth"></div>
+            </section>
+            <section class="card" data-block="pitch">
+              <h3>Pitch / Shimmer <button class="led-toggle" data-switch="pitchOn" aria-label="Pitch an/aus"></button></h3>
+              <div class="knob-row" data-knobs="pitchInterval,pitchAmount"></div>
+              <div class="seg" data-switch-seg="pitchMode">
+                <button data-value="0">Feedback</button><button data-value="1">Input</button>
+              </div>
+            </section>
+          </div>
+        </details>
+        <details class="rack-row">
+          <summary>Swell, Drive, Ducking &amp; EQ</summary>
+          <div class="sections">
+            <section class="card" data-block="swell">
+              <h3>Swell <button class="led-toggle" data-switch="swellOn" aria-label="Swell an/aus"></button></h3>
+              <div class="knob-row" data-knobs="swell"></div>
+              <div class="seg" data-switch-seg="swellDry">
+                <button data-value="0">Nur Hall</button><button data-value="1">Alles</button>
+              </div>
+            </section>
+            <section class="card" data-block="drive">
+              <h3>Drive <button class="led-toggle" data-switch="driveOn" aria-label="Drive an/aus"></button></h3>
+              <div class="knob-row" data-knobs="drive"></div>
+            </section>
+            <section class="card" data-block="duck">
+              <h3>Ducking <button class="led-toggle" data-switch="duckOn" aria-label="Ducking an/aus"></button></h3>
+              <div class="knob-row" data-knobs="duck"></div>
+            </section>
+            <section class="card" data-block="eq">
+              <h3>EQ <button class="led-toggle" data-switch="eqOn" aria-label="EQ an/aus"></button></h3>
+              <div class="knob-row" data-knobs="lowCut,highCut"></div>
+            </section>
+          </div>
+        </details>
+        <details class="rack-row">
+          <summary>I/O &amp; Expression</summary>
+          <div class="sections">
+            <section class="card" data-block="out">
+              <h3>I/O</h3>
+              <div class="knob-row" data-knobs="width,output"></div>
+              <p class="rack-mode" id="mixMode"></p>
+            </section>
+            <section class="card morph" data-block="morph">
+              <h3>Expression / Morph
+                <span class="morph-btns">
+                  <button class="btn tiny" id="snapA" title="Aktuellen Sound als A (Ferse) speichern">A ←</button>
+                  <button class="btn tiny" id="snapB" title="Aktuellen Sound als B (Spitze) speichern">→ B</button>
+                </span>
+              </h3>
+              <input type="range" id="morph" min="0" max="1000" value="0" aria-label="Morph zwischen Snapshot A und B" disabled />
+              <div class="morph-labels"><span id="morphA">A: –</span><span id="morphB">B: –</span></div>
+              <p class="morph-hint">Zwei Sounds speichern, dann stufenlos überblenden – wie ein Expression-Pedal.</p>
+            </section>
+          </div>
+        </details>
+      </div>
     </main>
   </div>
   <script>/* INLINE_SCRIPT */</script>
