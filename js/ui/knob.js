@@ -28,13 +28,15 @@ function el(tag, attrs) {
 export class Knob {
   /**
    * @param {string} key parameter key from PARAMS
-   * @param {{big?: boolean, onChange: (key, value) => void, onTouch?: (key) => void}} opts
+   * @param {{big?: boolean, onChange: (key, value) => void, onTouch?: (key) => void, onGestureStart?: () => void, onGestureEnd?: () => void}} opts
    */
   constructor(key, opts) {
     this.key = key;
     this.def = PARAMS[key];
     this.onChange = opts.onChange;
     this.onTouch = opts.onTouch || (() => {});
+    this.onGestureStart = opts.onGestureStart;
+    this.onGestureEnd = opts.onGestureEnd;
     this.value = this.def.def;
     this.norm = toNorm(key, this.value);
 
@@ -115,6 +117,8 @@ export class Knob {
 
   setDisabled(d) {
     this.el.classList.toggle('disabled', d);
+    this.svg.setAttribute('aria-disabled', d);
+    this.svg.setAttribute('tabindex', d ? -1 : 0);
   }
 
   _setNorm(n) {
@@ -159,6 +163,7 @@ export class Knob {
       startY = e.clientY;
       startNorm = this.norm;
       enumAcc = 0;
+      this.onGestureStart?.();
       this.onTouch(this.key);
     });
     svg.addEventListener('pointermove', (e) => {
@@ -177,6 +182,7 @@ export class Knob {
     };
     svg.addEventListener('pointerup', end);
     svg.addEventListener('pointercancel', end);
+    svg.addEventListener('lostpointercapture', () => this.onGestureEnd?.());
 
     svg.addEventListener(
       'wheel',

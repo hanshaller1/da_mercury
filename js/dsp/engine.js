@@ -49,8 +49,9 @@ const SMOOTH_FAST = 0.012; // seconds
 const SMOOTH_SLOW = 0.12;
 
 export class ReverbEngine {
-  constructor(sr) {
+  constructor(sr, { limitOutput = true } = {}) {
     this.sr = sr;
+    this.limitOutput = limitOutput;
     this.algos = {
       room: new FDN(sr, FDN_CONFIGS.room),
       hall: new FDN(sr, FDN_CONFIGS.hall),
@@ -271,7 +272,7 @@ export class ReverbEngine {
   /**
    * Process one block. inL/inR may be the same array (mono input).
    */
-  process(inL, inR, outL, outR, n) {
+  process(inL, inR, outL, outR, n, start = 0) {
     this._updateBlock();
     const s = this.s;
     const kF = this.kFast;
@@ -284,7 +285,7 @@ export class ReverbEngine {
     const cur = this.cur;
     const er = this.er;
 
-    for (let i = 0; i < n; i++) {
+    for (let i = start; i < n; i++) {
       // --- parameter smoothing
       const inGain = (s.inGain[0] += kF * (s.inGain[1] - s.inGain[0]));
       const dryG = (s.dry[0] += kF * (s.dry[1] - s.dry[0]));
@@ -416,11 +417,13 @@ export class ReverbEngine {
       let yL = (1 - byp) * dryL * dryG * outG + byp * xL * thru + wL * wet;
       let yR = (1 - byp) * dryR * dryG * outG + byp * xR * thru + wR * wet;
 
-      // transparent below -1 dBFS, soft knee above
-      const aL = Math.abs(yL);
-      if (aL > 0.89) yL = Math.sign(yL) * (0.89 + 0.11 * Math.tanh((aL - 0.89) / 0.11));
-      const aR = Math.abs(yR);
-      if (aR > 0.89) yR = Math.sign(yR) * (0.89 + 0.11 * Math.tanh((aR - 0.89) / 0.11));
+      if (this.limitOutput) {
+        // transparent below -1 dBFS, soft knee above
+        const aL = Math.abs(yL);
+        if (aL > 0.89) yL = Math.sign(yL) * (0.89 + 0.11 * Math.tanh((aL - 0.89) / 0.11));
+        const aR = Math.abs(yR);
+        if (aR > 0.89) yR = Math.sign(yR) * (0.89 + 0.11 * Math.tanh((aR - 0.89) / 0.11));
+      }
 
       outL[i] = yL;
       outR[i] = yR;

@@ -1,0 +1,63 @@
+#unhosted { margin: 18px; }
+#app.hosted { padding: 12px; }
+.hosted .topbar { margin-bottom: 10px; }
+.hosted .presetbar { gap: 12px; }
+#placement { color: var(--muted); font: 11px var(--mono); white-space: nowrap; }
+.hosted .pedal { padding: 18px 20px 15px; }
+.hosted #display { height: 174px; }
+.hosted .algos { margin-top: 10px; }
+.hosted .algo-btn { padding-block: 8px; }
+.hosted .algo-desc { margin-top: 8px; }
+.hosted .performance { display: flex; align-items: flex-start; gap: 20px; margin-top: 8px; }
+.hosted .main-knobs { flex: 1 1 0; min-width: 0; margin: 0; }
+.hosted .footswitches { gap: 16px; padding: 4px 8px 0 0; width: auto; }
+.hosted .fsw { min-width: 64px; gap: 7px; }
+.hosted .stomp { width: 62px; height: 62px; font-size: 9px; }
+.hosted .trails { position: static; margin-top: 4px; }
+.hosted .chain { margin: 8px 0; padding: 7px; }
+.hosted .chain-block { min-width: 57px; padding: 6px 5px; }
+.hosted .chain-arrow { flex-basis: 12px; }
+.hosted .advanced summary {
+  padding: 8px 12px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #171d24;
+  color: var(--text);
+  font-weight: 600;
+}
+.hosted .advanced summary::marker { color: var(--accent); }
+.hosted .advanced .sections { margin-top: 10px; }
+.hosted .rack-mode { margin: 6px 0 0; color: var(--muted); text-align: center; font: 11px var(--mono); }
+.hosted .knob.big svg { width: 92px; height: 92px; }
+
+@media (max-height: 639px) and (min-width: 805px) {
+  #app.hosted { padding-block: 10px; }
+  .hosted .topbar { margin-bottom: 8px; }
+  .hosted #display { height: 148px; }
+  .hosted .performance { margin-top: 6px; }
+}
+
+@media (min-width: 805px) {
+  .hosted .algos { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .hosted .sections { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 804px) {
+  .hosted .chain { flex-wrap: wrap; gap: 4px; }
+  .hosted .chain-arrow { flex-basis: 9px; }
+  .hosted .chain-block { font-size: 10px; }
+  .hosted .knob.big { width: auto; }
+  .hosted .knob.big svg { width: 81px; height: 81px; }
+  .hosted .performance { gap: 8px; }
+  .hosted .footswitches { gap: 7px; padding-inline-end: 0; }
+}
+@media (max-width: 640px) {
+  #app.hosted { padding: 9px; }
+  .hosted .pedal { padding: 18px 10px 12px; }
+  .hosted .presetbar { justify-content: space-between; }
+  .hosted .presetbar select { width: auto; flex: 0 1 auto; order: initial; min-width: 0; }
+}
+@media (max-width: 365px) {
+  .hosted .performance { flex-wrap: wrap; justify-content: center; }
+  .hosted .main-knobs { flex-basis: 100%; }
+}

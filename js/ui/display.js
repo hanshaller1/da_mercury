@@ -69,15 +69,26 @@ export class Display {
     window.addEventListener('resize', this._resize);
     this._resize();
     this._loop = this._loop.bind(this);
-    requestAnimationFrame(this._loop);
+    this.frame = requestAnimationFrame(this._loop);
   }
 
   setAnalysers(inA, outA) {
     this.analyserIn = inA;
     this.analyserOut = outA;
+    if (!outA) {
+      this.hist.fill(0);
+      this.peak = { in: 0, out: 0, inHold: 0, outHold: 0 };
+      return;
+    }
     this.freqData = new Float32Array(outA.frequencyBinCount);
     this.smoothSpec = new Float32Array(outA.frequencyBinCount).fill(-120);
     this.timeData = new Float32Array(outA.fftSize);
+  }
+
+  dispose() {
+    window.removeEventListener('resize', this._resize);
+    cancelAnimationFrame(this.frame);
+    this.setAnalysers(null, null);
   }
 
   touch(key) {
@@ -109,7 +120,7 @@ export class Display {
   }
 
   _loop(now) {
-    requestAnimationFrame(this._loop);
+    this.frame = requestAnimationFrame(this._loop);
     if (!this.w) return;
     this._draw(now);
   }

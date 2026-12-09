@@ -20,6 +20,19 @@ npm test
 
 Die Tests laufen in Node ≥ 18. Geprüft werden die Engine, die Stabilität und die Performance.
 
+## Als Plugin in PHASE
+
+`npm run build:plugin` erzeugt die eigenständige Datei `phasefx/da-mercury.phasefx.js`. Die eingecheckte Datei lässt sich direkt laden. In PHASE unter **Studio-Einstellungen → Effekt-Plugins** den Ordner `phasefx` auswählen oder **Neu laden** klicken.
+
+- **Track FX → Reverb:** **Plugin: DA MERCURY** wählen und **BASE ON** einschalten. Das Panel zeigt **Algorithmus, Decay, Mix, Pre-Delay und Size**. **Öffnen** zeigt das Rack.
+- **Master FX → Send 1 oder 2:** **DA MERCURY** wählen und den Send vom Track aus speisen. Der Send spielt nur Hall und seine Lautstärke richtet sich nach **Return**. Mix ist im Rack auf 100 % gesperrt.
+
+Hold, Bypass und Trails stehen bei den vier großen Drehreglern. **Erweitert** öffnet die drei Reihen mit Tank, Modulation, Pitch, Swell, Drive, Ducking, EQ, I/O und Expression. Der Bereich startet geschlossen. Hold rastet bei kurzem Tippen ein und wirkt bei langem Drücken momentan. Bypass im Rack nutzt Mercurys eigene Trails-Schaltung. Im Insert bleibt das Direktsignal hörbar. Im Send kann nur die bereits laufende Hallfahne ausklingen.
+
+Die 15 Werkspresets lassen sich im Rack übernehmen. PHASE speichert die Klangwerte im Projekt. Die Morph-Snapshots A und B gelten für das geöffnete Fenster. Die Reglerwerte bleiben für P-Locks und die Track-Matrix verfügbar. Audioquellen, Geräte, Eingangsverstärkung und Benutzer-Preset-Verwaltung gehören zur eigenständigen Webapp. Beim WAV-Export meldet DA MERCURY für den maximalen Ausklang 120 Sekunden je Instanz.
+
+Die Webapp und der Plugin-Worklet verwenden die Engine in `js/dsp/engine.js`. Die Webapp nutzt ihren Ausgangsbegrenzer, PHASE übernimmt die Begrenzung am Ende der eigenen Signalkette. Das Fenster bindet die originalen Drehregler und die Anzeige ein und bedient die Plugin-Parameter über PHASE.
+
 ## Online
 
 **GitHub Pages (volle Version inkl. Live-Eingang):** https://hanshaller1.github.io/da_mercury/
