@@ -292,7 +292,7 @@ async function openRack() {
   $('mixMode').textContent = send ? 'Nur Hall · Return in PHASE' : 'Dry + Wet';
   $('unhosted').hidden = true;
   $('app').hidden = false;
-  display = new Display($('display'), () => state);
+  display = new Display($('display'), () => state, { compact: true });
   const watchMonitor = monitor => {
     const taps = monitor?.analysers?.();
     display.setAnalysers(taps?.in, taps?.out);

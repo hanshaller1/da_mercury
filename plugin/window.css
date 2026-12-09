@@ -34,19 +34,63 @@
 .hosted .rack-mode { margin: 6px 0 0; color: var(--muted); text-align: center; font: 11px var(--mono); }
 .hosted .knob.big svg { width: 92px; height: 92px; }
 
-@media (max-height: 665px) and (min-width: 805px) {
+@media (max-height: 855px) and (min-width: 805px) {
   #app.hosted { padding-block: 8px; }
   .hosted .topbar { margin-bottom: 7px; }
   .hosted .pedal { padding-block: 14px 12px; }
-  .hosted #display { height: 132px; }
+  .hosted #display { height: 130px; }
+  .hosted .algos { margin-top: 8px; }
+  .hosted .algo-btn { padding-block: 5px; }
   .hosted .performance { margin-top: 5px; }
   .hosted .knob.big svg { width: 88px; height: 88px; }
   .hosted .chain { margin-block: 6px; padding-block: 5px; }
+  .hosted .rack-row .sections { margin-top: 5px; }
+  .hosted .rack-row .card { padding-block: 7px 8px; }
+  .hosted .rack-row .card h3 { margin-bottom: 5px; }
+  .hosted .rack-row .knob { width: 69px; }
+  .hosted .rack-row .knob svg { width: 52px; height: 52px; }
+  .hosted .rack-row .seg { margin-top: 5px; }
 }
 
 @media (min-width: 805px) {
   .hosted .algos { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   .hosted .sections { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* PHASE scales both frame dimensions to the available viewport. */
+@media (max-height: 768px) and (min-width: 805px) {
+  .hosted .rack-display {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 5px 12px;
+  }
+  .hosted .display-wrap { grid-row: span 2; }
+  .hosted #display { height: 114px; }
+  .hosted .algos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 0; }
+  .hosted .algo-btn { padding-inline: 3px; font-size: 11px; letter-spacing: 0; }
+  .hosted .algo-desc { margin: 0; font-size: 12px; }
+}
+
+@media (max-height: 675px) and (min-width: 805px) {
+  #app.hosted { padding-block: 6px; }
+  .hosted .topbar { margin-bottom: 5px; }
+  .hosted .pedal { padding-block: 10px 8px; }
+  .hosted .display-wrap { padding: 4px; }
+  .hosted .performance { gap: 10px; }
+  .hosted .knob.big { width: auto; }
+  .hosted .knob.big svg { width: 70px; height: 70px; }
+  .hosted .footswitches { gap: 10px; padding-top: 0; }
+  .hosted .fsw { min-width: 53px; gap: 4px; }
+  .hosted .stomp { width: 53px; height: 53px; }
+  .hosted .chain { margin-block: 3px; padding-block: 3px; }
+  .hosted .chain-block { padding-block: 3px; }
+  .hosted .rack-row summary { padding-block: 2px; }
+  .hosted .rack-row .sections { margin-block: 4px 2px; }
+  .hosted .rack-row .card { padding-block: 5px 6px; }
+  .hosted .rack-row .card h3 { gap: 4px; margin-bottom: 4px; font-size: 10px; letter-spacing: .06em; }
+  .hosted .rack-row .knob-label { font-size: 10px; letter-spacing: .06em; }
+  .hosted .rack-row .knob svg { width: 48px; height: 48px; }
+  .hosted .rack-row .seg { margin-top: 3px; }
+  .hosted .rack-row .seg button { padding-block: 3px; }
 }
 @media (max-width: 804px) {
   .hosted .chain { flex-wrap: wrap; gap: 4px; }

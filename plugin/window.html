@@ -22,11 +22,13 @@
 
     <main class="pedal">
       <div class="screw tl"></div><div class="screw tr"></div><div class="screw bl"></div><div class="screw br"></div>
-      <div class="display-wrap">
-        <canvas id="display" aria-label="Spektrum, Nachhallzeit und Pegel"></canvas>
+      <div class="rack-display">
+        <div class="display-wrap">
+          <canvas id="display" aria-label="Spektrum, Nachhallzeit und Pegel"></canvas>
+        </div>
+        <div class="algos" id="algoButtons" role="radiogroup" aria-label="Hall-Algorithmus"></div>
+        <p class="algo-desc" id="algoDesc"></p>
       </div>
-      <div class="algos" id="algoButtons" role="radiogroup" aria-label="Hall-Algorithmus"></div>
-      <p class="algo-desc" id="algoDesc"></p>
       <div class="performance">
         <div class="main-knobs" id="mainKnobs"></div>
         <div class="footswitches">
@@ -43,7 +45,7 @@
       </div>
       <div class="chain" id="chain" aria-label="Signalkette"></div>
       <div class="rack-rows">
-        <details class="rack-row">
+        <details class="rack-row" open>
           <summary>Tank, Modulation &amp; Pitch</summary>
           <div class="sections">
             <section class="card" data-block="reverb">

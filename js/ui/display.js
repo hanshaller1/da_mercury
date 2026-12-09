@@ -50,10 +50,11 @@ function loopGain(f, gL, gM, gH, fLo, fHi) {
 }
 
 export class Display {
-  constructor(canvas, getState) {
+  constructor(canvas, getState, { compact = false } = {}) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.getState = getState;
+    this.compact = compact;
     this.analyserOut = null;
     this.analyserIn = null;
     this.freqData = null;
@@ -143,14 +144,16 @@ export class Display {
     const meterW = 34;
     const gx = 12;
     const gw = W - gx - meterW - 18;
-    const gy = 54;
-    const histH = 30;
+    const compact = this.compact && H < 145;
+    const gy = compact ? 48 : 54;
+    const histH = compact ? 18 : 30;
     const gh = H - gy - histH - 22;
 
     // --- frequency grid
     ctx.font = '10px "JetBrains Mono", monospace';
     ctx.lineWidth = 1;
-    for (const f of [50, 100, 200, 500, 1000, 2000, 5000, 10000]) {
+    const frequencies = compact ? [100, 500, 2000, 10000] : [50, 100, 200, 500, 1000, 2000, 5000, 10000];
+    for (const f of frequencies) {
       const x = Math.round(freqToX(f, gx, gw)) + 0.5;
       ctx.strokeStyle = COL.grid;
       ctx.beginPath();
@@ -160,7 +163,8 @@ export class Display {
       ctx.fillStyle = COL.gridText;
       ctx.fillText(f >= 1000 ? f / 1000 + 'k' : String(f), x + 3, gy + gh - 4);
     }
-    for (const rt of [0.5, 1, 2, 5, 10, 30]) {
+    const decayGrid = compact ? [1, 10] : [0.5, 1, 2, 5, 10, 30];
+    for (const rt of decayGrid) {
       const y = Math.round(rtToY(rt, gy, gh)) + 0.5;
       ctx.strokeStyle = COL.grid;
       ctx.beginPath();
@@ -347,11 +351,12 @@ export class Display {
     ctx.textBaseline = 'alphabetic';
 
     // legend
+    const legendY = compact ? H - 4 : gy + 12;
     ctx.font = '10px "JetBrains Mono", monospace';
     ctx.fillStyle = COL.rt;
-    ctx.fillText('— RT60', gx + 4, gy + 12);
+    ctx.fillText('— RT60', gx + 4, legendY);
     ctx.fillStyle = COL.spec;
-    ctx.fillText('— Spektrum', gx + 60, gy + 12);
+    ctx.fillText('— Spektrum', gx + 60, legendY);
   }
 
   _meter(x, y, w, h, v, hold, label) {
